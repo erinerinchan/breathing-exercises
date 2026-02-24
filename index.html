@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BREATHE.SYS - Neural Protocol Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+    <div class="min-h-screen flex flex-col scanline">
+        <!-- Header -->
+        <header class="border-b border-slate-700/50 system-panel sticky top-0 z-50">
+            <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+                <div>
+                    <h1 class="neon-glow-cyan text-lg sm:text-2xl">BREATHE.SYS</h1>
+                    <p class="text-xs text-slate-500 tracking-wider">NEURAL PROTOCOL INTERFACE</p>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <span class="text-xs text-slate-400">DARK</span>
+                    <button id="themeToggle" class="toggle-switch" aria-label="Toggle theme" role="switch" aria-checked="false"></button>
+                    <span class="text-xs text-slate-400">LIGHT</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
+            <!-- Controls Section -->
+            <section class="fade-in space-y-4 sm:space-y-6 system-panel p-4 sm:p-6">
+                <div class="border-b border-slate-700/50 pb-3 mb-4">
+                    <p class="text-xs text-slate-500 tracking-widest">[ SELECT NEURAL PROTOCOL ]</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <!-- Breathing Technique Selector -->
+                    <div>
+                        <label for="technique" class="block text-xs sm:text-sm font-bold mb-2 text-slate-300 tracking-wider">PROTOCOL</label>
+                        <select id="technique" class="w-full px-3 sm:px-4 py-2 rounded-sm bg-slate-800 text-white border border-slate-700 focus:border-indigo-500 focus:outline-none transition text-sm sm:text-base">
+                            <option value="478">PROTOCOL-478 (Relaxation)</option>
+                            <option value="box">PROTOCOL-BOX (Balance)</option>
+                            <option value="coherent">PROTOCOL-COHERENT (Flow)</option>
+                            <option value="711">PROTOCOL-711 (Calm)</option>
+                        </select>
+                    </div>
+
+                    <!-- Audio Selector -->
+                    <div>
+                        <label for="audioType" class="block text-xs sm:text-sm font-bold mb-2 text-slate-300 tracking-wider">AUDIO SYNC</label>
+                        <select id="audioType" class="w-full px-3 sm:px-4 py-2 rounded-sm bg-slate-800 text-white border border-slate-700 focus:border-indigo-500 focus:outline-none transition text-sm sm:text-base">
+                            <option value="none">OFFLINE</option>
+                            <option value="nature">NATURE FREQ</option>
+                            <option value="fire">FIRE FREQ</option>
+                            <option value="waves">WAVES FREQ</option>
+                            <option value="rainfall">RAIN FREQ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Audio Player -->
+                <div id="audioContainer" class="audio-player hidden neon-border-cyan p-3 sm:p-4 rounded-sm">
+                    <button id="audioToggle" class="text-lg flex-shrink-0" aria-label="Toggle audio">🔊</button>
+                    <input type="range" id="volumeSlider" class="volume-slider flex-1 mx-2 sm:mx-3" min="0" max="100" value="50" aria-label="Volume">
+                    <span class="text-xs text-slate-400 flex-shrink-0 font-bold" id="audioLabel">NATURE</span>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="flex gap-2 sm:gap-3 flex-wrap pt-2">
+                    <button id="startBtn" class="flex-1 min-w-[80px] sm:min-w-[120px] px-3 sm:px-6 py-2 sm:py-3 btn-primary rounded-sm text-xs sm:text-sm">
+                        ▶ START
+                    </button>
+                    <button id="pauseBtn" class="flex-1 min-w-[80px] sm:min-w-[120px] px-3 sm:px-6 py-2 sm:py-3 btn-secondary rounded-sm text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        ⏸ PAUSE
+                    </button>
+                    <button id="resetBtn" class="flex-1 min-w-[80px] sm:min-w-[120px] px-3 sm:px-6 py-2 sm:py-3 btn-secondary rounded-sm text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        ⟲ RESET
+                    </button>
+                </div>
+            </section>
+
+            <!-- Breathing Animation Section -->
+            <section class="flex flex-col items-center gap-12 sm:gap-16 py-6 sm:py-10">
+                <!-- Breathing Circle -->
+                <div class="relative w-full flex justify-center">
+                    <div id="breathingCircle" class="breathing-circle w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full circle-inner flex items-center justify-center">
+                        <div class="text-center">
+                            <div id="breathPhase" class="protocol-label text-xs sm:text-sm font-bold mb-2 sm:mb-3">READY</div>
+                            <div class="timer-display" id="timer">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session Info -->
+                <div class="text-center space-y-4 sm:space-y-5 w-full">
+                    <div class="protocol-badge mx-auto">
+                        <span id="sessionTime">SESSION: 0:00</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 tracking-wider" id="cycleCount">CYCLES: 0</p>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="space-y-2 sm:space-y-3 system-panel p-4 sm:p-6">
+                <div class="flex justify-between text-xs sm:text-sm text-slate-400 mb-2 tracking-wider">
+                    <span>[ PROGRESS ]</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="h-full" style="width: 0%"></div>
+                </div>
+            </section>
+
+            <!-- Instructions -->
+            <section class="text-center text-xs sm:text-sm text-slate-400 space-y-2 sm:space-y-3">
+                <p id="instruction1">[ SELECT PROTOCOL AND INITIALIZE SEQUENCE ]</p>
+                <p id="instruction2" class="hidden text-slate-300">[ BREATHING ACTIVE - MAINTAIN RHYTHM ]</p>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-700/50 system-panel mt-8">
+            <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4 text-center text-xs sm:text-sm text-slate-500 tracking-wider">
+                <p>OPTIMAL CONDITIONS: QUIET SPACE // AMBIENT LIGHT OFF</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio element -->
+    <audio id="audioPlayer" loop preload="none"></audio>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
