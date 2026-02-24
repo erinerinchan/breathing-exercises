@@ -2,6 +2,10 @@
 
 A responsive, cyberpunk-themed breathing exercises web application with multiple breathing techniques, smooth animations, and synthesized audio support.
 
+## 🚀 Live Demo
+
+**Try the app now:** [BREATHE.SYS Live Demo](https://breathing-exercises-jade.vercel.app/)
+
 ## Features
 
 - 🌬️ **Multiple Breathing Techniques**
